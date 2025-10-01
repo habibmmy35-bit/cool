@@ -1,2 +1,53 @@
 wait("0.2")
-loadstring(game:HttpGet('https://raw.githubusercontent.com/fyywannafly-sudo/FyyExploit/refs/heads/main/FreeFyyCommunity.lua'))()
+import random
+
+# Data untuk generator
+judul_list = [
+    "Cinta di Ujung Jalan",
+    "Petualangan Misterius",
+    "Rahasia Malam",
+    "Pertemuan Tak Terduga",
+    "Bayangan di Balik Pintu"
+]
+
+karakter_list = ["Andi", "Budi", "Citra", "Dina", "Eka"]
+
+dialog_list = [
+    "Aku sudah lama menunggu di sini...",
+    "Kenapa kamu datang sekarang?",
+    "Rahasia ini tidak boleh terbongkar.",
+    "Aku harus pergi sebelum terlambat!",
+    "Kau tidak akan mengerti perasaanku."
+]
+
+scene_list = [
+    "Malam hari di taman sepi.",
+    "Siang hari di pasar yang ramai.",
+    "Hujan deras di depan rumah tua.",
+    "Senja di tepi pantai.",
+    "Pagi buta di dalam hutan."
+]
+
+# Script Maker
+def buat_script():
+    judul = random.choice(judul_list)
+    karakter = random.sample(karakter_list, 2)
+    scene = random.choice(scene_list)
+    dialog1 = random.choice(dialog_list)
+    dialog2 = random.choice(dialog_list)
+
+    script = f"""
+    Judul: {judul}
+
+    Karakter: {karakter[0]} dan {karakter[1]}
+
+    Scene: {scene}
+
+    {karakter[0]}: {dialog1}
+    {karakter[1]}: {dialog2}
+    """
+    return script
+
+# Jalankan
+print(buat_script())
+
